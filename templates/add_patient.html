@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Patient</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" name="full_name" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Age</label>
+    <input type="number" name="age" class="form-control" min="0">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Gender</label>
+    <select name="gender" class="form-select">
+      <option value="">Select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Blood Group</label>
+    <select name="blood_group" class="form-select">
+      <option value="">Select</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Contact</label>
+    <input type="text" name="contact" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <input type="text" name="status" class="form-control" placeholder="active / inactive">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Patient History / Notes</label>
+    <textarea name="history" class="form-control" rows="3"
+              placeholder="Important medical history, allergies, chronic diseases, etc."></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Patient</button>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

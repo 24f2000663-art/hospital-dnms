@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+
+{% if doctor_profile %}
+  <p><strong>Welcome, Dr. {{ doctor_profile.full_name }}</strong></p>
+  <p>Specialization: {{ doctor_profile.specialization }}</p>
+  <p>Department: {{ doctor_profile.dept_name or 'Not assigned' }}</p>
+
+  <div class="mb-3">
+    <a href="{{ url_for('doctor_availability') }}" class="btn btn-sm btn-outline-primary">
+      Manage Availability (Next 7 Days)
+    </a>
+  </div>
+{% else %}
+  <p>No profile found for this doctor.</p>
+{% endif %}
+
+<h4 class="mt-4">Appointments</h4>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Patient</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for appt in appointments %}
+    <tr>
+      <td>{{ appt.id }}</td>
+      <td>{{ appt.patient_name }} (ID {{ appt.patient_id }})</td>
+      <td>{{ appt.date }}</td>
+      <td>{{ appt.time }}</td>
+      <td>{{ appt.status }}</td>
+      <td class="d-flex flex-wrap gap-1">
+        <a href="{{ url_for('edit_treatment', appointment_id=appt.id) }}"
+           class="btn btn-sm btn-info">
+          Update Treatment
+        </a>
+        <form method="post"
+              action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}">
+          <input type="hidden" name="status" value="completed">
+          <button type="submit" class="btn btn-sm btn-success">
+            Mark Completed
+          </button>
+        </form>
+        <form method="post"
+              action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}">
+          <input type="hidden" name="status" value="cancelled">
+          <button type="submit" class="btn btn-sm btn-danger">
+            Cancel
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  {% if appointments|length == 0 %}
+    <tr>
+      <td colspan="6" class="text-center">No appointments assigned.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+<h4 class="mt-4">Your Availability (Next 7 Days)</h4>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>From</th>
+      <th>To</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for av in availabilities %}
+    <tr>
+      <td>{{ av.date }}</td>
+      <td>{{ av.from_time }}</td>
+      <td>{{ av.to_time }}</td>
+    </tr>
+  {% endfor %}
+  {% if availabilities|length == 0 %}
+    <tr>
+      <td colspan="3" class="text-center">No availability set for the next 7 days.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+{% endblock %}

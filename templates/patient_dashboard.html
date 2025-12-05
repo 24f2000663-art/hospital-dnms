@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Patient Dashboard</h2>
+<hr>
+
+{% if patient_profile %}
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Patient Profile</h5>
+      <p><strong>Name:</strong> {{ patient_profile.full_name }}</p>
+      <p><strong>Age:</strong> {{ patient_profile.age }}</p>
+      <p><strong>Gender:</strong> {{ patient_profile.gender }}</p>
+      <p><strong>Blood Group:</strong> {{ patient_profile.blood_group }}</p>
+      <p><strong>Contact:</strong> {{ patient_profile.contact }}</p>
+      <p><strong>Status:</strong> {{ patient_profile.status }}</p>
+      <p><strong>History:</strong> {{ patient_profile.history }}</p>
+      <a href="{{ url_for('patient_profile_edit') }}" class="btn btn-sm btn-outline-primary">
+        Edit Profile
+      </a>
+    </div>
+  </div>
+{% else %}
+  <p>No profile found.</p>
+{% endif %}
+
+<h4 class="mt-4">Appointments</h4>
+{% if appointments %}
+  <table class="table table-bordered table-sm">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>
+          {% set doctor = None %}
+          {% for d in doctors %}
+            {% if d.id == a.doctor_id %}
+              {% set doctor = d %}
+            {% endif %}
+          {% endfor %}
+          {% if doctor %}
+            {{ doctor.full_name }}
+          {% else %}
+            Doctor #{{ a.doctor_id }}
+          {% endif %}
+        </td>
+        <td>{{ a.status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No appointments scheduled.</p>
+{% endif %}
+
+<h4 class="mt-4">Treatment History</h4>
+{% if medical_history %}
+  <table class="table table-bordered table-sm">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for h in medical_history %}
+      <tr>
+        <td>{{ h.date }}</td>
+        <td>{{ h.time }}</td>
+        <td>{{ h.doctor_name }}</td>
+        <td>{{ h.diagnosis }}</td>
+        <td>{{ h.prescription }}</td>
+        <td>{{ h.notes }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No treatment history.</p>
+{% endif %}
+
+<h4 class="mt-4">Available Specializations / Departments</h4>
+{% if departments %}
+  <ul class="list-group mb-3">
+    {% for d in departments %}
+      <li class="list-group-item">
+        <strong>{{ d.name }}</strong>
+        {% if d.description %}
+          - {{ d.description }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No departments configured.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Doctor</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" name="full_name" class="form-control"
+           value="{{ doctor.full_name }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Specialization</label>
+    <input type="text" name="specialization" class="form-control"
+           value="{{ doctor.specialization }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Contact</label>
+    <input type="text" name="contact" class="form-control"
+           value="{{ doctor.contact }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Department</label>
+    <select name="department_id" class="form-select">
+      <option value="">Select department</option>
+      {% for d in departments %}
+      <option value="{{ d.id }}"
+        {% if doctor.department_id == d.id %}selected{% endif %}>
+        {{ d.name }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="active" {% if doctor.status == 'active' %}selected{% endif %}>active</option>
+      <option value="inactive" {% if doctor.status == 'inactive' %}selected{% endif %}>inactive</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Changes</button>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

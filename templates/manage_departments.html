@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Departments</h2>
+
+<a href="{{ url_for('add_department') }}" class="btn btn-primary btn-sm mb-3">
+  Add Department
+</a>
+
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Doctors Registered</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in departments %}
+    <tr>
+      <td>{{ d.id }}</td>
+      <td>{{ d.name }}</td>
+      <td>{{ d.description }}</td>
+      <td>{{ d.doctors_registered }}</td>
+    </tr>
+  {% endfor %}
+  {% if departments|length == 0 %}
+    <tr>
+      <td colspan="4" class="text-center">No departments added yet.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+{% endblock %}

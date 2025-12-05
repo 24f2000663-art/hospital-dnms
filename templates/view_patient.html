@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Patient Details</h3>
+<ul>
+    <li><strong>Name:</strong> {{ patient.full_name }}</li>
+    <li><strong>Contact:</strong> {{ patient.contact }}</li>
+    <li><strong>Status:</strong> {{ patient.status }}</li>
+    <li><strong>ID:</strong> {{ patient.id }}</li>
+</ul>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+{% endblock %}

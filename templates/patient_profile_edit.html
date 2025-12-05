@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Patient Profile</h2>
+<hr>
+
+<form method="post">
+  <div class="mb-3">
+    <label for="full_name" class="form-label">Full Name</label>
+    <input type="text"
+           class="form-control"
+           id="full_name"
+           name="full_name"
+           value="{{ patient_profile.full_name }}"
+           required>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label for="age" class="form-label">Age</label>
+      <input type="number"
+             min="0"
+             class="form-control"
+             id="age"
+             name="age"
+             value="{{ patient_profile.age }}">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label for="gender" class="form-label">Gender</label>
+      <select id="gender" name="gender" class="form-select">
+        <option value="">Select</option>
+        <option value="Male"   {% if patient_profile.gender == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if patient_profile.gender == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other"  {% if patient_profile.gender == 'Other' %}selected{% endif %}>Other</option>
+      </select>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label for="blood_group" class="form-label">Blood Group</label>
+      <input type="text"
+             class="form-control"
+             id="blood_group"
+             name="blood_group"
+             value="{{ patient_profile.blood_group }}">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="contact" class="form-label">Contact</label>
+    <input type="text"
+           class="form-control"
+           id="contact"
+           name="contact"
+           value="{{ patient_profile.contact }}">
+  </div>
+
+  <div class="mb-3">
+    <label for="history" class="form-label">Medical History</label>
+    <textarea class="form-control"
+              id="history"
+              name="history"
+              rows="3">{{ patient_profile.history }}</textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Changes</button>
+  <a href="{{ url_for('patient_dashboard') }}" class="btn btn-link">Cancel</a>
+</form>
+
+{% endblock %}

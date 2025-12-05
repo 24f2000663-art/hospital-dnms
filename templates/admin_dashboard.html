@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card text-bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Doctors</h5>
+        <p class="card-text display-6">{{ doctor_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Patients</h5>
+        <p class="card-text display-6">{{ patient_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-info mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Appointments</h5>
+        <p class="card-text display-6">{{ appointment_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <a href="{{ url_for('add_doctor') }}" class="btn btn-primary btn-sm">Add Doctor</a>
+  <a href="{{ url_for('add_patient') }}" class="btn btn-secondary btn-sm">Add Patient</a>
+  <a href="{{ url_for('add_appointment') }}" class="btn btn-success btn-sm">Add Appointment</a>
+  <a href="{{ url_for('manage_departments') }}" class="btn btn-outline-primary btn-sm">Manage Departments</a>
+</div>
+
+<h4 class="mt-4">Registered Doctors</h4>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Specialization</th>
+      <th>Contact</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in doctors %}
+    <tr>
+      <td>{{ d.id }}</td>
+      <td>{{ d.full_name }}</td>
+      <td>{{ d.specialization }}</td>
+      <td>{{ d.contact }}</td>
+      <td>{{ d.status }}</td>
+      <td class="d-flex gap-1">
+        <a href="{{ url_for('edit_doctor', doctor_id=d.id) }}"
+           class="btn btn-sm btn-outline-primary">Edit</a>
+        <form action="{{ url_for('delete_doctor', doctor_id=d.id) }}"
+              method="post"
+              onsubmit="return confirm('Are you sure you want to remove this doctor?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">
+            Remove
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  {% if doctors|length == 0 %}
+    <tr>
+      <td colspan="6" class="text-center">No doctors registered.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+<h4 class="mt-4">Registered Patients</h4>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Blood Group</th>
+      <th>Contact</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for p in patients %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.full_name }}</td>
+      <td>{{ p.age }}</td>
+      <td>{{ p.gender }}</td>
+      <td>{{ p.blood_group }}</td>
+      <td>{{ p.contact }}</td>
+      <td>{{ p.status }}</td>
+      <td class="d-flex gap-1">
+        <a href="{{ url_for('edit_patient', patient_id=p.id) }}"
+           class="btn btn-sm btn-outline-primary">Edit</a>
+        <form action="{{ url_for('delete_patient', patient_id=p.id) }}"
+              method="post"
+              onsubmit="return confirm('Are you sure you want to remove this patient?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">
+            Remove
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  {% if patients|length == 0 %}
+    <tr>
+      <td colspan="8" class="text-center">No patients registered.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+<h4 class="mt-4">Appointments</h4>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Patient ID</th>
+      <th>Doctor ID</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.patient_id }}</td>
+      <td>{{ a.doctor_id }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time }}</td>
+      <td>{{ a.status }}</td>
+    </tr>
+  {% endfor %}
+  {% if appointments|length == 0 %}
+    <tr>
+      <td colspan="6" class="text-center">No appointments.</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+
+{% endblock %}

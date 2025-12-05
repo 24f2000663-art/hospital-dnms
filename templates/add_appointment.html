@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Appointment</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Patient</label>
+    <select name="patient_id" class="form-select" required>
+      <option value="">Select patient</option>
+      {% for p in patients %}
+      <option value="{{ p.id }}">{{ p.full_name }} (ID {{ p.id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Doctor</label>
+    <select name="doctor_id" class="form-select" required>
+      <option value="">Select doctor</option>
+      {% for d in doctors %}
+      <option value="{{ d.id }}">{{ d.full_name }} (ID {{ d.id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Date</label>
+    <input type="date" name="date" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Time</label>
+    <input type="time" name="time" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="booked">booked</option>
+      <option value="completed">completed</option>
+      <option value="cancelled">cancelled</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Appointment</button>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

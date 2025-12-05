@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Department</h3>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" value="{{ department.name }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control">{{ department.description }}</textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{{ url_for('manage_departments') }}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}
